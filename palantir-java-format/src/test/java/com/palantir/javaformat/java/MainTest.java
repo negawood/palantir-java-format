@@ -104,7 +104,8 @@ public class MainTest {
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.out, UTF_8)), true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 System.in);
-        int errorCode = main.format("-replace", path.toAbsolutePath().toString());
+        int errorCode =
+                main.format("--google", "-replace", path.toAbsolutePath().toString());
         assertWithMessage("Error Code").that(errorCode).isEqualTo(0);
     }
 
@@ -159,7 +160,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 in);
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 
@@ -194,7 +195,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 in);
-        assertThat(main.format("-", "--fix-imports-only")).isEqualTo(0);
+        assertThat(main.format("--google", "-", "--fix-imports-only")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 
@@ -234,7 +235,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 in);
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 
@@ -262,7 +263,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 new ByteArrayInputStream(joiner.join(input).getBytes(UTF_8)));
-        assertThat(main.format("-", "-lines", "4")).isEqualTo(0);
+        assertThat(main.format("--google", "-", "-lines", "4")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 
@@ -285,7 +286,7 @@ public class MainTest {
                     new PrintWriter(out, true),
                     new PrintWriter(err, true),
                     new ByteArrayInputStream(joiner.join(input).getBytes(UTF_8)));
-            assertThat(main.format("-")).isEqualTo(1);
+            assertThat(main.format("--google", "-")).isEqualTo(1);
             assertThat(err.toString()).contains("<stdin>:4:3: error: class, interface");
 
         } finally {
@@ -310,7 +311,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream(joiner.join(input).getBytes(UTF_8)));
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(input));
     }
 
@@ -322,7 +323,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream("class T {}\n\t".getBytes(UTF_8)));
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo("class T {}\n");
     }
 
@@ -334,7 +335,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream("class Test {}\n".getBytes(UTF_8)));
-        assertThat(main.format("-n", "-")).isEqualTo(0);
+        assertThat(main.format("--google", "-n", "-")).isEqualTo(0);
         assertThat(out.toString()).isEmpty();
         assertThat(err.toString()).isEmpty();
     }
@@ -348,7 +349,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream(input.getBytes(UTF_8)));
-        assertThat(main.format("-n", "-")).isEqualTo(0);
+        assertThat(main.format("--google", "-n", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo("<stdin>" + System.lineSeparator());
         assertThat(err.toString()).isEmpty();
     }
@@ -366,6 +367,7 @@ public class MainTest {
         StringWriter err = new StringWriter();
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
         int exitCode = main.format(
+                "--google",
                 "-n",
                 a.toAbsolutePath().toAbsolutePath().toString(),
                 b.toAbsolutePath().toString(),
@@ -397,6 +399,7 @@ public class MainTest {
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
 
         int exitCode = main.format(
+                "--google",
                 "",
                 a.toAbsolutePath().toString(),
                 c.toAbsolutePath().toString(),
@@ -447,7 +450,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream(joiner.join(input).getBytes(UTF_8)));
-        assertThat(main.format("--assume-filename=Foo.java", "-")).isEqualTo(1);
+        assertThat(main.format("--google", "--assume-filename=Foo.java", "-")).isEqualTo(1);
         assertThat(err.toString()).contains("Foo.java:1:15: error: class, interface");
     }
 
@@ -463,7 +466,8 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(err, true),
                 new ByteArrayInputStream(joiner.join(input).getBytes(UTF_8)));
-        assertThat(main.format("--dry-run", "--assume-filename=Foo.java", "-")).isEqualTo(0);
+        assertThat(main.format("--google", "--dry-run", "--assume-filename=Foo.java", "-"))
+                .isEqualTo(0);
         assertThat(out.toString()).isEqualTo("Foo.java" + System.lineSeparator());
     }
 
@@ -488,7 +492,7 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 in);
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 
@@ -514,7 +518,8 @@ public class MainTest {
                 new PrintWriter(out, true),
                 new PrintWriter(new BufferedWriter(new OutputStreamWriter(System.err, UTF_8)), true),
                 in);
-        assertThat(main.format("--skip-reflowing-long-strings", "-")).isEqualTo(0);
+        assertThat(main.format("--google", "--skip-reflowing-long-strings", "-"))
+                .isEqualTo(0);
         assertThat(out.toString()).isEqualTo(joiner.join(expected));
     }
 

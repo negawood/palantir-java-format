@@ -98,6 +98,10 @@ final class CommandLineOptionsParser {
                 case "-palantir":
                     optionsBuilder.palantirStyle(true);
                     break;
+                case "--google":
+                case "-google":
+                    optionsBuilder.googleStyle(true);
+                    break;
                 case "--version":
                 case "-version":
                 case "-v":

@@ -122,3 +122,14 @@ configurations {
         }
     }
 }
+
+tasks.register('copyNativeImageToKempt', Copy) {
+    group = 'distribution'
+    description = 'Copies the native formatter binary to ~/.kempt/cache as gjf-<version>-<os>-<arch>.'
+    from tasks.named('nativeCompile', BuildNativeImageTask).map { it.getOutputFile() }
+    def kemptPrefix = "gjf-${version.toString().replace('.dirty', '')}"
+    rename { String name ->
+        name.replaceFirst('^palantir-java-format', kemptPrefix).replace('glibc_', '')
+    }
+    into "${System.getProperty('user.home')}/.kempt/cache"
+}

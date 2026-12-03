@@ -96,9 +96,8 @@ public final class Main {
             throw new UsageException();
         }
 
-        // TODO(someone): update this to always use Style.PALANTIR
         JavaFormatterOptions options = JavaFormatterOptions.builder()
-                .style(parameters.aosp() ? Style.AOSP : parameters.palantirStyle() ? Style.PALANTIR : Style.GOOGLE)
+                .style(parameters.aosp() ? Style.AOSP : parameters.googleStyle() ? Style.GOOGLE : Style.PALANTIR)
                 .build();
 
         if (parameters.stdin()) {

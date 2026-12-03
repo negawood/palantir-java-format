@@ -350,7 +350,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "3", path.toString()};
+        String[] args = {"--google", "-lines", "3", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -379,7 +379,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "3:4", path.toString()};
+        String[] args = {"--google", "-lines", "3:4", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -422,7 +422,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "5", path.toString()};
+        String[] args = {"--google", "-lines", "5", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -465,7 +465,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "6", path.toString()};
+        String[] args = {"--google", "-lines", "6", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -508,7 +508,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "7", path.toString()};
+        String[] args = {"--google", "-lines", "7", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -646,7 +646,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "3:4", path.toString()};
+        String[] args = {"--google", "-lines", "3:4", path.toString()};
         int exitCode = main.format(args);
         assertThat(out.toString()).isEqualTo(input);
         assertThat(exitCode).isEqualTo(0);
@@ -834,7 +834,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", Integer.toString(i), path.toString()};
+        String[] args = {"--google", "-lines", Integer.toString(i), path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -859,7 +859,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "2", path.toString()};
+        String[] args = {"--google", "-lines", "2", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -973,7 +973,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "-1:3", path.toString()};
+        String[] args = {"--google", "-lines", "-1:3", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -997,7 +997,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "1:5", path.toString()};
+        String[] args = {"--google", "-lines", "1:5", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -1019,7 +1019,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines=23:27", "-lines=31:35", "-lines=52:63", "-lines=1:1", path.toString()};
+        String[] args = {"--google", "-lines=23:27", "-lines=31:35", "-lines=52:63", "-lines=1:1", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -1040,7 +1040,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines=1:1", path.toString()};
+        String[] args = {"--google", "-lines=1:1", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
     }
 
@@ -1059,7 +1059,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines=5:5", path.toString()};
+        String[] args = {"--google", "-lines=5:5", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
     }
 
@@ -1292,7 +1292,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "3", path.toString()};
+        String[] args = {"--google", "-lines", "3", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(lines(expected));
     }
@@ -1321,7 +1321,7 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"-lines", "3", path.toString()};
+        String[] args = {"--google", "-lines", "3", path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(lines(expected));
     }
@@ -1366,7 +1366,8 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        assertThat(main.format(ObjectArrays.concat(args, path.toString()))).isEqualTo(0);
+        assertThat(main.format(ObjectArrays.concat(ObjectArrays.concat("--google", args), path.toString())))
+                .isEqualTo(0);
         return out.toString();
     }
 
@@ -1499,7 +1500,8 @@ public final class PartialFormattingTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        assertThat(main.format(ObjectArrays.concat(args, path.toString()))).isEqualTo(0);
+        assertThat(main.format(ObjectArrays.concat(ObjectArrays.concat("--google", args), path.toString())))
+                .isEqualTo(0);
         return out.toString();
     }
 

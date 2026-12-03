@@ -16,6 +16,7 @@ package com.palantir.javaformat.java;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.assertj.core.api.Assertions.fail;
 
 import com.google.common.collect.Range;
@@ -42,6 +43,7 @@ public class CommandLineOptionsParserTest {
         assertThat(options.files()).isEmpty();
         assertThat(options.stdin()).isFalse();
         assertThat(options.aosp()).isFalse();
+        assertThat(options.googleStyle()).isFalse();
         assertThat(options.help()).isFalse();
         assertThat(options.lengths()).isEmpty();
         assertThat(options.lines().asRanges()).isEmpty();
@@ -73,6 +75,22 @@ public class CommandLineOptionsParserTest {
     public void aosp() {
         assertThat(CommandLineOptionsParser.parse(Arrays.asList("-aosp")).aosp())
                 .isTrue();
+    }
+
+    @Test
+    public void google() {
+        assertThat(CommandLineOptionsParser.parse(Arrays.asList("--google")).googleStyle())
+                .isTrue();
+        assertThat(CommandLineOptionsParser.parse(Arrays.asList("-google")).googleStyle())
+                .isTrue();
+    }
+
+    @Test
+    public void conflictingStyles() {
+        assertThatThrownBy(() -> CommandLineOptionsParser.parse(Arrays.asList("--google", "--palantir")))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> CommandLineOptionsParser.parse(Arrays.asList("--google", "--aosp")))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test

@@ -34,6 +34,7 @@ final class CommandLineOptions {
     private final ImmutableList<Integer> lengths;
     private final boolean aosp;
     private final boolean palantirStyle;
+    private final boolean googleStyle;
     private final boolean version;
     private final boolean help;
     private final boolean stdin;
@@ -55,6 +56,7 @@ final class CommandLineOptions {
             ImmutableList<Integer> lengths,
             boolean aosp,
             boolean palantirStyle,
+            boolean googleStyle,
             boolean version,
             boolean help,
             boolean stdin,
@@ -74,6 +76,7 @@ final class CommandLineOptions {
         this.lengths = lengths;
         this.aosp = aosp;
         this.palantirStyle = palantirStyle;
+        this.googleStyle = googleStyle;
         this.version = version;
         this.help = help;
         this.stdin = stdin;
@@ -117,14 +120,19 @@ final class CommandLineOptions {
         return lengths;
     }
 
-    /** Use AOSP style instead of Google Style (4-space indentation). */
+    /** Use AOSP style instead of Palantir style. */
     boolean aosp() {
         return aosp;
     }
 
-    /** Use Palantir style instead of Google Style. */
+    /** Use Palantir style, which is also the default. */
     boolean palantirStyle() {
         return palantirStyle;
+    }
+
+    /** Use Google style instead of Palantir style. */
+    boolean googleStyle() {
+        return googleStyle;
     }
 
     /** Print the version. */
@@ -199,6 +207,7 @@ final class CommandLineOptions {
         private boolean inPlace = false;
         private boolean aosp = false;
         private boolean palantirStyle = false;
+        private boolean googleStyle = false;
         private boolean version = false;
         private boolean help = false;
         private boolean stdin = false;
@@ -247,6 +256,11 @@ final class CommandLineOptions {
 
         Builder palantirStyle(boolean palantirStyle) {
             this.palantirStyle = palantirStyle;
+            return this;
+        }
+
+        Builder googleStyle(boolean googleStyle) {
+            this.googleStyle = googleStyle;
             return this;
         }
 
@@ -306,7 +320,9 @@ final class CommandLineOptions {
         }
 
         CommandLineOptions build() {
-            Preconditions.checkArgument(!aosp || !palantirStyle, "Cannot use both aosp and palantir style");
+            Preconditions.checkArgument(
+                    (aosp ? 1 : 0) + (palantirStyle ? 1 : 0) + (googleStyle ? 1 : 0) <= 1,
+                    "Only one of aosp, palantir, or google style may be specified");
             return new CommandLineOptions(
                     files.build(),
                     inPlace,
@@ -316,6 +332,7 @@ final class CommandLineOptions {
                     lengths.build(),
                     aosp,
                     palantirStyle,
+                    googleStyle,
                     version,
                     help,
                     stdin,

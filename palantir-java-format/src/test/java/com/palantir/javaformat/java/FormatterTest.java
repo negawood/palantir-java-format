@@ -81,11 +81,11 @@ public final class FormatterTest {
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
 
         // should succeed because non-Java files are skipped
-        assertThat(main.format("foo.go")).isEqualTo(0);
+        assertThat(main.format("--google", "foo.go")).isEqualTo(0);
         assertThat(err.toString()).contains("Skipping non-Java file: " + "foo.go");
 
         // format still fails on missing files
-        assertThat(main.format("Foo.java")).isEqualTo(1);
+        assertThat(main.format("--google", "Foo.java")).isEqualTo(1);
         assertThat(err.toString()).contains("Foo.java: could not read file: ");
     }
 
@@ -104,7 +104,7 @@ public final class FormatterTest {
         System.setIn(in);
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        assertThat(main.format("-")).isEqualTo(0);
+        assertThat(main.format("--google", "-")).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
 
         System.setIn(oldIn);
@@ -124,7 +124,7 @@ public final class FormatterTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"--offset", "0", "--length", String.valueOf(input.length()), path.toString()};
+        String[] args = {"--google", "--offset", "0", "--length", String.valueOf(input.length()), path.toString()};
         assertThat(main.format(args)).isEqualTo(0);
         assertThat(out.toString()).isEqualTo(expectedOutput);
     }
@@ -140,7 +140,7 @@ public final class FormatterTest {
         StringWriter err = new StringWriter();
 
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args = {"--offset", "0", "--length", "9999", path.toString()};
+        String[] args = {"--google", "--offset", "0", "--length", "9999", path.toString()};
         assertThat(main.format(args)).isEqualTo(1);
         assertThat(err.toString()).contains("error: invalid length 9999, offset + length (9999) is outside the file");
     }
@@ -303,8 +303,9 @@ public final class FormatterTest {
         StringWriter out = new StringWriter();
         StringWriter err = new StringWriter();
         Main main = new Main(new PrintWriter(out, true), new PrintWriter(err, true), System.in);
-        String[] args =
-                sortArg != null ? new String[] {sortArg, "-i", path.toString()} : new String[] {"-i", path.toString()};
+        String[] args = sortArg != null
+                ? new String[] {"--google", sortArg, "-i", path.toString()}
+                : new String[] {"--google", "-i", path.toString()};
         main.format(args);
 
         assertThat(err.toString()).isEmpty();

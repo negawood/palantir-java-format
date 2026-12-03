@@ -1,5 +1,6 @@
 apply plugin: 'application'
 apply plugin: 'com.palantir.external-publish-jar'
+apply plugin: 'com.gradleup.shadow'
 
 application.mainClass = 'com.palantir.javaformat.java.Main'
 
@@ -39,6 +40,28 @@ moduleJvmArgs {
             'jdk.compiler/com.sun.tools.javac.util',
             'jdk.compiler/com.sun.tools.javac.code',
             'jdk.compiler/com.sun.tools.javac.api')
+}
+
+tasks.named('shadowJar') {
+    archiveClassifier = 'all-deps'
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    mergeServiceFiles()
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.ApacheNoticeResourceTransformer)
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.PreserveFirstFoundResourceTransformer) {
+        include('META-INF/LICENSE')
+    }
+    manifest {
+        attributes('Add-Exports': moduleJvmArgs.exports().get().join(' '))
+    }
+}
+
+tasks.register('copyAllDepsJarToKempt', Copy) {
+    group = 'distribution'
+    description = 'Copies the all-deps jar to ~/.kempt/cache as gjf-<version>.jar.'
+    def kemptName = "gjf-${version.toString().replace('.dirty', '')}.jar"
+    from tasks.named('shadowJar')
+    rename { kemptName }
+    into "${System.getProperty('user.home')}/.kempt/cache"
 }
 
 // Baseline sets every JavaCompile task's compatibility to the javaVersion target in afterEvaluate

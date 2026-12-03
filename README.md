@@ -201,6 +201,26 @@ considerably slower (eg. 30s using the Java implementation vs 1m20s using the na
 when running the formatter from `spotlessApply` we will default to using the Java implementation (if the Java version >= 21).
 
 
+## Kempt Formatter Support
+
+In-progress support for integrating with the [kempt](https://github.com/zacsweers/kempt) formatting tool can be found
+in the [pwoodworth/palantir-java-format](https://github.com/pwoodworth/palantir-java-format) project fork.  More
+specifically in the [kempt-devel](https://github.com/pwoodworth/palantir-java-format/tree/kempt-devel) branch.
+Here are some of the new functionality highlights:
+
+- The `--palantir` style is now the default and a new `--google` switch has been added for legacy access.
+- Added new gradle tasks that populate the local `kempt` cache with artifacts supporting the palantir code style.
+  - Use `./gradlew :palantir-java-format:copyAllDepsJarToKempt` to populate gjf-all-deps.jar files.
+  - Use `./gradlew :palantir-java-format-native:copyNativeImageToKempt` to populate native images.
+
+To make use of these artifacts after populating the kempt cache you will need to have a kempt.toml like:
+```toml
+[gjf]
+version = "2.103.1"  # version will be specific to the palantir release
+native = "auto"      # choose one of: auto | always | never
+```
+
+
 ## Future works
 
 - [ ] preserve [NON-NLS markers][] - these are comments that are used when implementing NLS internationalisation, and need to stay on the same line with the strings they come after.
