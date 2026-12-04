@@ -1472,9 +1472,10 @@ public class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
         {
             if (!isRecordConstructor) {
                 if (!node.getParameters().isEmpty() || node.getReceiverParameter() != null) {
-                    // Break before args.
-                    builder.breakToFill("");
-                    visitFormals(Optional.ofNullable(node.getReceiverParameter()), node.getParameters());
+                    visitFormals(
+                            Optional.ofNullable(node.getReceiverParameter()),
+                            node.getParameters(),
+                            /* chopDownIfBreakBeforeFirst= */ true);
                 }
                 token(")");
             }
@@ -2412,6 +2413,18 @@ public class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
     }
 
     protected void visitFormals(Optional<VariableTree> receiver, List<? extends VariableTree> parameters) {
+        visitFormals(receiver, parameters, /* chopDownIfBreakBeforeFirst= */ false);
+    }
+
+    /**
+     * Visits formal parameters. If {@code chopDownIfBreakBeforeFirst} is set, the break before the first parameter
+     * shares a level with the breaks between parameters, so breaking after the open paren puts every parameter on its
+     * own line.
+     */
+    protected void visitFormals(
+            Optional<VariableTree> receiver,
+            List<? extends VariableTree> parameters,
+            boolean chopDownIfBreakBeforeFirst) {
         if (!receiver.isPresent() && parameters.isEmpty()) {
             return;
         }
@@ -2421,6 +2434,9 @@ public class JavaInputAstVisitor extends TreePathScanner<Void, Void> {
         }
 
         builder.open(ZERO);
+        if (chopDownIfBreakBeforeFirst) {
+            builder.breakOp("");
+        }
         boolean first = true;
         if (receiver.isPresent()) {
             // TODO(jdd): Use builders.

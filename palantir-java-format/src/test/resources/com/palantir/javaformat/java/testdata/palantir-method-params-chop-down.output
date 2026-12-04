@@ -1,0 +1,34 @@
+class PalantirMethodParamsChopDown {
+    public void fitsOnOneLine(String firstParameter, String secondParameter, int third) {}
+
+    public void tooLongForOneLine(
+            String firstParameter,
+            String secondParameter,
+            String thirdParameter,
+            String fourth,
+            String fifth) {}
+
+    public void singleParameterMethodWithAVeryVeryVeryVeryLongNameIndeedYes(
+            Map<String, List<Integer>> firstParameter) {}
+
+    public void receiverParameter(
+            PalantirMethodParamsChopDown this,
+            String firstParameterXXXXXXXXXXXXX,
+            String second) {}
+
+    public void paramsFitButThrowsDoesNot(String firstParameter, String secondXXXXXXXXXXXXXXXXXXXXXXXX)
+            throws IOException {}
+
+    PalantirMethodParamsChopDown(
+            String firstParameterIsLong,
+            String secondParameterIsLong,
+            String thirdParameterIsLong) {}
+
+    abstract void abstractMethod(
+            String firstParameterXXXXXXXXXXXXX,
+            String secondParameterXXXXXXXXXXXX,
+            int xXXXXXXXXXXXXXX);
+
+    record SomeRecord(
+            String firstParameterXXXXXXXXXXXXX, String secondParameterXXXXXXXXXXXX, String thirdOneXXXXXXXXXXXX) {}
+}

@@ -81,7 +81,9 @@ class PalantirDeeplyNestedCalls {
     }
 
     public Map<FooBarRid, BazQuxMetrics> otherMethod(
-            FooAuthHeader authHeader, Set<FooBarRid> thingRids, WidgetTimeRange timeRange) {
+            FooAuthHeader authHeader,
+            Set<FooBarRid> thingRids,
+            WidgetTimeRange timeRange) {
         return myCustomService
                 .get()
                 .fetchData(authHeader, FooMyCustomClass.of(thingRids, timeRange))
